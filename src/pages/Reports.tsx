@@ -24,6 +24,7 @@ import {
 import type { Period } from '../lib/domain'
 import { KINDS, METHODS } from '../lib/types'
 import { IncomeChart } from '../components/IncomeChart'
+import { CustomerOriginStats } from '../components/CustomerOriginStats'
 import { Button, Empty, PageHeading, SectionHeading } from '../components/ui'
 
 const PERIODS: [Period, string][] = [
@@ -115,7 +116,7 @@ export function Reports({ onSelect }: { onSelect: (id: string) => void }) {
   return (
     <div className="page">
       <PageHeading
-        title="Reportes de ingresos"
+        title="Reportes"
         action={
           <Button variant="secondary" onClick={exportMovements} disabled={invalid}>
             <Download size={17} />
@@ -123,6 +124,8 @@ export function Reports({ onSelect }: { onSelect: (id: string) => void }) {
           </Button>
         }
       />
+      <CustomerOriginStats customers={data.customers} />
+      <h2>Ingresos y movimientos</h2>
       <div className="panel report-filters">
         <div className="period-tabs">
           {PERIODS.map(([v, t]) => (

@@ -6595,3 +6595,66 @@ tbody > tr:hover {
     transition-duration: 0.01ms !important;
   }
 }
+.customer-origin {
+  display: grid;
+  gap: 16px;
+}
+.customer-origin > p {
+  margin: 0;
+}
+.origin-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 20px;
+  gap: 20px;
+}
+.origin-summary dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.origin-summary dd {
+  margin: 6px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.origin-ranking {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.origin-ranking li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.origin-ranking-detail {
+  flex: 1;
+  min-width: 0;
+}
+.origin-ranking-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.origin-ranking-detail small {
+  display: block;
+  font-size: 11px;
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+.origin-ranking-rest {
+  padding: 0 20px 20px;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .origin-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
