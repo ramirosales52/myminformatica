@@ -6,6 +6,9 @@ const customer = (phone: string, deleted_at: string | null = null) => ({ phone, 
 describe('Origen telefónico de clientes', () => {
   it.each([
     ['+52 55 1234 5678', 'MX'],
+    ['+5215512345678', 'MX'],
+    ['+52 1 (55) 1234-5678', 'MX'],
+    ['0052 1 55 1234 5678', 'MX'],
     ['+56 9 6123 4567', 'CL'],
     ['+1 (929) 234-5678', 'US'],
     ['+1 416 234 5678', 'CA'],
@@ -21,6 +24,9 @@ describe('Origen telefónico de clientes', () => {
     '3515123456',
     '+99912345678',
     '+56',
+    '+52 1 55 1234',
+    '+52 1 55 1234 56789',
+    '+52 1 11 1234 5678',
     '+1 800 234 5678',
     '+870773111632',
     'Llamá al +52 55 1234 5678',
@@ -46,6 +52,16 @@ describe('Origen telefónico de clientes', () => {
     })
     expect(stats.countries[0]).toMatchObject({ name: 'Estados Unidos', count: 3, percent: 50 })
     expect(stats.countries.reduce((n, row) => n + row.count, 0)).toBe(stats.identified)
+  })
+
+  it('agrupa los formatos actuales y antiguos de México sin tocar los teléfonos', () => {
+    const customers = [customer('+525512345678'), customer('+52 1 (55) 1234-5678')]
+    expect(customerPhoneStatistics(customers)).toMatchObject({
+      identified: 2,
+      unidentified: 0,
+      countries: [{ name: 'México', count: 2, codes: ['+52'], percent: 100 }],
+    })
+    expect(customers[1].phone).toBe('+52 1 (55) 1234-5678')
   })
 
   it('recalcula altas, modificaciones y bajas sin persistir contadores', () => {

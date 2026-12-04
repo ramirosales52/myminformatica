@@ -4,7 +4,12 @@ import type { Customer } from './types'
 export function phoneOrigin(raw: string) {
   const input = raw.trim().replace(/^00/, '+')
   if (!input.startsWith('+')) return null
-  const phone = parsePhoneNumberFromString(input, { extract: false })
+  let phone = parsePhoneNumberFromString(input, { extract: false })
+  // Older Mexican mobile/WhatsApp numbers retain the retired +52 1 prefix.
+  // Accept that exact legacy shape for statistics, without changing stored data.
+  if (phone?.country === 'MX' && /^1\d{10}$/.test(phone.nationalNumber)) {
+    phone = parsePhoneNumberFromString(`+52${phone.nationalNumber.slice(1)}`, { extract: false })
+  }
   if (!phone?.isValid() || !phone.country) return null
   // NANP toll-free/premium/personal numbers do not establish a country.
   if (
